@@ -1,0 +1,14 @@
+diamond, wB97X-V with the VV10 term from the split (b = 6.00, C = 0.0100)
+reference: derivative of c^2 included, cutoff 30 bohr, E = -11.3849084967 Ha, pair energy -0.030439465930 Ha,
+   c^2 = 16.463 bohr^2, 18 cycles, VV10 227.7 s per call, SCF 5067 s, converged True
+   band gap 0.410305 Ha
+
+Difference from the reference (Ha; energy per atom; density in electrons per cell)
+mode        cutoff cycles     c^2     energy       pair   occupied      empty        gap    density VV10 (s)
+derivative      14     18  16.463    2.3e-07    2.4e-07    1.7e-07    8.8e-07    1.6e-07    9.2e-07     38.0
+frozen          14     18  16.463    2.3e-07    7.7e-08    4.8e-06    1.9e-05   -7.3e-06    4.8e-05     38.0
+every SCF starts from PySCF's default initial guess; cycles: ! not converged
+occupied, empty: largest change of an orbital energy; 8 orbitals per k-point
+
+wrote data/scf/diamond_fullmesh_scf.npz
+wrote data/scf/diamond_fullmesh_scf_density.npz

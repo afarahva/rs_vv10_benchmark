@@ -1,0 +1,47 @@
+lithium: 1 atoms, cell volume 145.91 bohr^3, 5832 of 5832 grid points with density above 1e-08
+VV10 b = 6.00, C = 0.0100; pairs up to 150.0 bohr (model: 40.0 bohr) in bins of 0.25 bohr
+kappa/w0 (bohr^2): density-weighted mean 16.22, 10th-90th percentile 18.90 - 41.14
+optimal c^2 = 39.367 bohr^2   (tails: 0.1 s)
+pair sums over 59119 lattice vectors: 470.8 s
+
+1. Reference: plain real-space sum (Ha per cell)
+     R (bohr)          sum up to R  with pairs beyond R
+        75.00      -0.005224259684      -0.005228655287
+        90.00      -0.005226101965      -0.005228655463
+       105.00      -0.005227043701      -0.005228655455
+       120.00      -0.005227574124      -0.005228655495
+       135.00      -0.005227895210      -0.005228655474
+       150.00      -0.005228100824      -0.005228655466
+   reference -0.005228655466 Ha; the corrected values differ from it by at most 1.8e-10 Ha
+   plain sum at 150 bohr without the correction: off by 5.5e-07 Ha
+
+2. Long-range model: reciprocal-space sum against its real-space sum up to 40 bohr
+   plus the pairs beyond (Ha per cell)
+          c^2           reciprocal           real space   difference     2x freq.
+       15.000      -0.019078104267      -0.019078109600      5.3e-09      6.9e-17
+       39.367      -0.004478678116      -0.004478683215      5.1e-09      1.7e-17
+
+3. Error against the reference (Ha per cell) as a function of the real-space cutoff
+     cutoff       plain    c2=15.00    c2=39.37
+        4.0     3.5e-03    -5.6e-03     1.2e-04
+        6.0     2.4e-03    -2.3e-03     3.7e-05
+        8.0     1.6e-03    -9.4e-04     1.1e-05
+       10.0     1.0e-03    -4.2e-04     3.6e-06
+       12.0     7.1e-04    -2.0e-04     1.4e-06
+       14.0     4.9e-04    -1.1e-04     5.5e-07
+       16.0     3.5e-04    -5.9e-05     2.6e-07
+       18.0     2.6e-04    -3.5e-05     1.2e-07
+       20.0     2.0e-04    -2.1e-05     6.1e-08
+       25.0     1.1e-04    -7.5e-06     1.5e-08
+       30.0     6.4e-05    -3.1e-06     4.4e-09
+       35.0     4.1e-05    -1.5e-06     1.6e-09
+       40.0     2.8e-05    -7.7e-07     6.2e-10
+
+4. Cutoff (bohr) from which on the error stays below a tolerance per atom
+     Ha/atom       plain    c2=15.00    c2=39.37
+      1e-05       57.00       23.75        8.25
+      1e-06      123.25       38.00       12.75
+      1e-07        >150         >40       18.50
+      1e-08        >150         >40       26.75
+
+wrote data/scf/lithium_scf_sums.npz

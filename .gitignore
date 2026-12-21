@@ -1,0 +1,16 @@
+# compiled libraries and Python caches
+*.so
+__pycache__/
+
+# logs of the runs
+logs/
+
+# large intermediate files, written again by the scripts:
+# densities with orbital densities, potentials on the grid, SCF densities
+data/pbe/
+data/wb97x-rv/
+data/water-*.npz
+!data/water-*_sums.npz
+data/scf/*_density.npz
+data/scf/*_sums.npz
+data/scf/*_cache/

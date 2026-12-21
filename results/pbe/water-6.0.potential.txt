@@ -1,0 +1,103 @@
+water-6.0: 6 atoms, cell volume 53986.68 bohr^3, 104043 of 2097152 grid points with density above 1e-08
+VV10 b = 6.00, C = 0.0100; pairs up to 80.0 bohr (model: 50.0 bohr) in bins of 0.50 bohr; 12 orbitals
+density-derived c^2 = 11.198 bohr^2
+pair sums over 81 lattice vectors: 441.6 s
+continuum tails: 55.8 s
+
+1. Reference: plain real-space sum plus the pairs beyond its range
+   pair energy -0.010945512943 Ha per cell (sum up to 80 bohr alone: off by 1.2e-08)
+   change when the range is reduced:
+     R (bohr)    energy (Ha) max |dvrho| (Ha) max orbital (Ha)
+         48.0        2.0e-09          7.2e-08          1.7e-09
+         64.0       -3.3e-09          3.8e-08          1.9e-09
+
+2. Long-range model over the whole lattice: reciprocal space against the real-space sum
+   up to 50 bohr plus the pairs beyond; largest difference over the grid points (Ha)
+          c^2         vrho vgamma*gamma  2x freq. vrho        orbital
+       15.000      4.3e-08      9.2e-11        4.2e-16        3.1e-09
+       30.000      4.2e-08      9.0e-11        1.6e-16        3.1e-09
+       11.198      4.3e-08      9.2e-11        5.9e-16        3.1e-09
+
+   Columns: plain = truncated real-space sum; c2=... = split with that c^2;
+   frozen = split with the density-derived c^2 = 11.198 held fixed;
+   +dc2 = the same with the derivative of c^2 included in the potential
+
+3. Error of the pair energy (Ha per atom) against the real-space cutoff (bohr)
+     cutoff       plain       c2=15       c2=30      frozen        +dc2
+        6.0     3.3e-06     3.5e-07     1.3e-06     1.9e-08     1.9e-08
+        8.0     2.9e-06     2.6e-07     1.0e-06    -1.5e-09    -1.5e-09
+       10.0     1.8e-06     1.4e-07     5.6e-07     2.6e-09     2.6e-09
+       12.0     5.1e-07     2.9e-08     1.2e-07    -3.6e-10    -3.6e-10
+       14.0     8.2e-08     1.8e-09     8.7e-09    -2.3e-10    -2.3e-10
+       16.0     5.2e-08     3.3e-10     2.4e-09    -2.1e-10    -2.1e-10
+       18.0     5.2e-08     3.1e-10     2.3e-09    -2.1e-10    -2.1e-10
+       20.0     5.2e-08     3.1e-10     2.3e-09    -2.1e-10    -2.1e-10
+       25.0     4.7e-08     2.2e-10     1.9e-09    -2.1e-10    -2.1e-10
+       30.0     3.3e-08    -6.5e-12     7.9e-10    -2.1e-10    -2.1e-10
+       40.0     1.5e-08    -1.5e-10     8.9e-11    -2.1e-10    -2.1e-10
+       50.0     9.0e-09    -1.9e-10    -8.2e-11    -2.1e-10    -2.1e-10
+
+4. Largest error of an orbital energy (Ha), first order in the error of the potential
+     cutoff       plain       c2=15       c2=30      frozen        +dc2
+        6.0     2.2e-05     3.0e-06     1.1e-05     3.1e-07     5.6e-07
+        8.0     1.1e-05     6.3e-07     3.8e-06     5.0e-07     1.5e-07
+       10.0     4.6e-06     1.7e-07     1.2e-06     1.7e-07     3.6e-08
+       12.0     2.0e-06     6.5e-08     4.4e-07     5.1e-08     1.2e-08
+       14.0     4.8e-07     1.1e-08     6.9e-08     5.5e-09     2.8e-09
+       16.0     1.9e-07     1.1e-09     9.8e-09     1.3e-09     5.6e-10
+       18.0     1.8e-07     5.5e-10     7.7e-09     1.4e-09     7.1e-10
+       20.0     1.8e-07     5.4e-10     7.7e-09     1.4e-09     7.1e-10
+       25.0     1.4e-07     1.8e-10     5.0e-09     1.2e-09     6.4e-10
+       30.0     1.1e-07     2.6e-10     2.5e-09     9.7e-10     6.9e-10
+       40.0     5.1e-08     5.6e-10     3.4e-10     7.7e-10     6.9e-10
+       50.0     2.8e-08     6.4e-10     3.1e-10     7.2e-10     6.9e-10
+
+5. Largest error of a difference of two orbital energies (Ha)
+     cutoff       plain       c2=15       c2=30      frozen        +dc2
+        6.0     2.1e-05     2.9e-06     1.1e-05     5.4e-07     5.8e-07
+        8.0     9.9e-06     5.1e-07     3.5e-06     5.9e-07     2.5e-07
+       10.0     4.2e-06     1.1e-07     1.1e-06     2.2e-07     3.5e-08
+       12.0     1.9e-06     5.2e-08     4.1e-07     6.2e-08     1.8e-08
+       14.0     4.7e-07     1.1e-08     6.8e-08     6.1e-09     2.7e-09
+       16.0     1.8e-07     9.4e-10     9.3e-09     1.4e-09     5.2e-10
+       18.0     1.7e-07     4.1e-10     7.1e-09     1.5e-09     6.7e-10
+       20.0     1.7e-07     4.0e-10     7.1e-09     1.5e-09     6.8e-10
+       25.0     1.3e-07     2.0e-10     4.5e-09     1.3e-09     6.1e-10
+       30.0     1.0e-07     3.3e-10     2.2e-09     9.9e-10     6.5e-10
+       40.0     4.8e-08     5.5e-10     3.0e-10     7.5e-10     6.5e-10
+       50.0     2.6e-08     6.1e-10     3.0e-10     6.9e-10     6.5e-10
+
+6. Density-weighted rms error of vrho (Ha)
+     cutoff       plain       c2=15       c2=30      frozen        +dc2
+        6.0     1.1e-05     1.0e-06     4.4e-06     1.3e-06     9.7e-07
+        8.0     7.2e-06     2.7e-07     2.4e-06     7.1e-07     4.2e-07
+       10.0     3.6e-06     9.5e-08     9.4e-07     2.6e-07     8.7e-08
+       12.0     1.4e-06     2.7e-08     2.8e-07     7.2e-08     3.9e-08
+       14.0     3.1e-07     6.1e-09     4.5e-08     1.0e-08     8.3e-09
+       16.0     1.3e-07     8.4e-10     5.7e-09     1.6e-09     6.5e-10
+       18.0     1.2e-07     5.1e-10     4.7e-09     1.6e-09     5.7e-10
+       20.0     1.2e-07     5.1e-10     4.7e-09     1.6e-09     5.7e-10
+       25.0     1.1e-07     4.3e-10     3.4e-09     1.3e-09     4.7e-10
+       30.0     7.7e-08     4.3e-10     1.5e-09     9.1e-10     5.1e-10
+       40.0     3.6e-08     4.7e-10     1.6e-10     6.2e-10     5.1e-10
+       50.0     2.1e-08     4.9e-10     2.4e-10     5.5e-10     5.0e-10
+
+7. Cutoff (bohr) from which on the error of the pair energy per atom stays below a tolerance (Ha)
+       tol.       plain       c2=15       c2=30      frozen        +dc2
+      1e-06        11.5         5.0         8.5         3.5         3.5
+      1e-07        14.0        11.0        12.5         5.5         5.5
+
+8. Cutoff (bohr) from which on the largest error of an orbital energy stays below a tolerance (Ha)
+       tol.       plain       c2=15       c2=30      frozen        +dc2
+      1e-05         8.5         5.5         6.5         4.5         4.5
+      1e-06        13.5         7.5        11.0         5.0         5.0
+      1e-07        35.0        11.5        14.0        11.5         8.5
+
+9. Cutoff (bohr) from which on the largest error of a difference of orbital energies
+   stays below a tolerance (Ha)
+       tol.       plain       c2=15       c2=30      frozen        +dc2
+      1e-05         8.0         5.5         6.5         4.5         4.5
+      1e-06        13.5         7.5        10.5         5.0         5.5
+      1e-07        31.5        10.5        14.0        11.5         9.0
+
+wrote data/pbe/water-6.0_potential.npz

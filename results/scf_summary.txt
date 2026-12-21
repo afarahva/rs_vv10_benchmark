@@ -1,0 +1,66 @@
+wB97X-V SCF with the VV10 term from the split (b = 6.0, C = 0.01); every SCF from
+PySCF's default initial guess. Reference: derivative of c^2 included, large cutoff.
+
+1. Reference SCF, and its pair energy against the plain real-space sum (Ha per cell)
+system               cutoff cycles converged     c^2      pair energy        plain sum      diff
+water-2.91               40     10      True  11.635  -0.011894549200  -0.011894547380  -1.8e-09
+water-8.0                40      9      True  11.180  -0.010925677822  -0.010925676833  -9.9e-10
+diamond                  40     16      True  16.470  -0.030408109950  -0.030408110413   4.6e-10
+diamond_fullmesh         30     18      True  16.463  -0.030439465930  -0.030439469079   3.1e-09
+graphite_c100            40    100     False  18.112  -0.045829404451  -0.045829406982   2.5e-09
+graphite_s0.01_c100      40    100     False  18.112  -0.045829525015  -0.045829527546   2.5e-09
+lithium                  40      7      True  39.367  -0.005228654842  -0.005228655466   6.2e-10
+
+2. Difference from the reference (Ha); - : not run
+
+   total energy per atom
+   mode       cutoff           water-2.91            water-8.0              diamond     diamond_fullmesh        graphite_c100  graphite_s0.01_c100              lithium
+   derivative     10              5.5e-10             -6.1e-11              1.9e-06                    -                    -                    -              3.6e-06
+   derivative     14              3.2e-12              2.7e-10              2.4e-07              2.3e-07              7.8e-07              7.8e-07              5.5e-07
+   derivative     20              3.2e-12             -2.5e-12              2.8e-08                    -              8.3e-08              8.3e-08              6.1e-08
+   frozen         14              3.2e-12              2.7e-10              2.4e-07              2.3e-07              7.9e-07              7.9e-07              5.5e-07
+   fixed          14              2.7e-10              1.6e-08             -6.2e-06                    -                    -                    -             -1.1e-04
+   plain          14              4.2e-08              4.0e-07              5.1e-04                    -              3.9e-04              3.9e-04              4.9e-04
+
+   largest change of an occupied orbital energy
+   mode       cutoff           water-2.91            water-8.0              diamond     diamond_fullmesh        graphite_c100  graphite_s0.01_c100              lithium
+   derivative     10              1.9e-09              1.5e-09              1.4e-06                    -                    -                    -              2.0e-06
+   derivative     14              8.1e-12              1.4e-09              1.7e-07              1.7e-07              1.2e-06              1.2e-06              3.0e-07
+   derivative     20              8.0e-12              1.6e-11              1.6e-08                    -              1.3e-07              1.3e-07              3.2e-08
+   frozen         14              3.0e-10              1.5e-08              4.8e-06              4.8e-06              1.9e-05              1.9e-05              4.6e-05
+   fixed          14              2.0e-10              1.2e-08              4.5e-06                    -                    -                    -              2.2e-05
+   plain          14              7.7e-08              6.6e-07              2.2e-04                    -              4.4e-04              4.4e-04              3.6e-04
+
+   largest change of an empty orbital energy
+   mode       cutoff           water-2.91            water-8.0              diamond     diamond_fullmesh        graphite_c100  graphite_s0.01_c100              lithium
+   derivative     10              1.4e-08              1.7e-08              6.8e-06                    -                    -                    -              3.8e-06
+   derivative     14              7.2e-11              5.1e-09              8.9e-07              8.8e-07              5.8e-06              7.4e-06              5.2e-07
+   derivative     20              7.2e-11              1.5e-10              8.4e-08                    -              5.9e-07              7.6e-07              5.8e-08
+   frozen         14              1.0e-09              2.6e-08              1.9e-05              1.9e-05              7.5e-05              8.9e-05              4.8e-05
+   fixed          14              5.9e-10              2.7e-08              2.5e-05                    -                    -                    -              2.9e-05
+   plain          14              1.7e-07              1.4e-06              4.5e-04                    -              1.0e-03              1.1e-03              3.8e-04
+
+   SCF cycles
+   mode       cutoff           water-2.91            water-8.0              diamond     diamond_fullmesh        graphite_c100  graphite_s0.01_c100              lithium
+   derivative     10                   10                    9                   15                    -                    -                    -                    7
+   derivative     14                   10                    9                   15                   18                 100!                 100!                    7
+   derivative     20                   10                    9                   16                    -                 100!                 100!                    7
+   frozen         14                   10                    9                   14                   18                 100!                 100!                    7
+   fixed          14                   10                    9                   14                    -                    -                    -                    7
+   plain          14                   10                    9                   19                    -                 100!                 100!                    7
+   ! stopped at the cycle limit before reaching the gradient threshold
+
+3. Water dimer interaction energy E(2.91 A) - E(8.0 A): reference -0.0111054190 Ha = -6.9688 kcal/mol
+   mode       cutoff   error (Ha) error (kcal/mol)
+   derivative     10      3.7e-09          2.3e-06
+   derivative     14     -1.6e-09         -1.0e-06
+   derivative     20      3.4e-11          2.1e-08
+   frozen         14     -1.6e-09         -1.0e-06
+   fixed          14     -9.4e-08         -5.9e-05
+   plain          14     -2.1e-06         -1.3e-03
+
+4. Diamond: grid of the VV10 term (reference SCFs, Ha)
+   grid               total energy        pair energy
+   16x16x16         -11.3848771211    -0.030408109950
+   23x23x23         -11.3849084967    -0.030439465930
+   coarse - fine: total energy 1.6e-05 Ha per atom, pair energy 1.6e-05 Ha per atom

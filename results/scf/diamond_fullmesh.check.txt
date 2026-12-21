@@ -1,0 +1,45 @@
+diamond: 2 atoms, cell volume 76.57 bohr^3, 12167 of 12167 grid points with density above 1e-08
+VV10 b = 6.00, C = 0.0100; pairs up to 100.0 bohr (model: 30.0 bohr) in bins of 0.25 bohr
+kappa/w0 (bohr^2): density-weighted mean 15.01, 10th-90th percentile 12.89 - 24.57
+optimal c^2 = 16.463 bohr^2   (tails: 0.3 s)
+pair sums over 37603 lattice vectors: 1239.7 s
+
+1. Reference: plain real-space sum (Ha per cell)
+     R (bohr)          sum up to R  with pairs beyond R
+        50.00      -0.030413771214      -0.030439469299
+        60.00      -0.030424544494      -0.030439469685
+        70.00      -0.030430049440      -0.030439468849
+        80.00      -0.030433149956      -0.030439469144
+        90.00      -0.030435026547      -0.030439469018
+       100.00      -0.030436228271      -0.030439469079
+   reference -0.030439469079 Ha; the corrected values differ from it by at most 6.1e-10 Ha
+   plain sum at 100 bohr without the correction: off by 3.2e-06 Ha
+
+2. Long-range model: reciprocal-space sum against its real-space sum up to 30 bohr
+   plus the pairs beyond (Ha per cell)
+          c^2           reciprocal           real space   difference     2x freq.
+       15.000      -0.033001132664      -0.033001142777      1.0e-08      1.3e-16
+       16.463      -0.028692701465      -0.028692711528      1.0e-08      1.1e-16
+
+3. Error against the reference (Ha per cell) as a function of the real-space cutoff
+     cutoff       plain    c2=15.00    c2=16.46
+        4.0     1.5e-02    -9.0e-04     3.1e-04
+        6.0     7.7e-03    -3.4e-04     5.3e-05
+        8.0     4.2e-03    -1.2e-04     1.6e-05
+       10.0     2.5e-03    -5.3e-05     3.7e-06
+       12.0     1.6e-03    -2.4e-05     1.5e-06
+       14.0     1.0e-03    -1.2e-05     4.7e-07
+       16.0     7.1e-04    -6.6e-06     2.4e-07
+       18.0     5.1e-04    -3.9e-06     9.4e-08
+       20.0     3.8e-04    -2.3e-06     5.5e-08
+       25.0     2.0e-04    -8.1e-07     1.0e-08
+       30.0     1.2e-04    -3.3e-07     3.1e-09
+
+4. Cutoff (bohr) from which on the error stays below a tolerance per atom
+     Ha/atom       plain    c2=15.00    c2=16.46
+      1e-05       54.50       12.75        7.75
+      1e-06        >100       20.75       11.50
+      1e-07        >100         >30       16.50
+      1e-08        >100         >30       23.50
+
+wrote data/scf/diamond_fullmesh_scf_sums.npz

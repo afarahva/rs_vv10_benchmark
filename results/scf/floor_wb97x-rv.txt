@@ -1,0 +1,86 @@
+graphite, stock PySCF, wb97x-rv, k-points [6, 6, 2], smearing 0.01 Ha, converged False
+
+1. SCF history
+   cycle          energy (Ha)   gradient
+       1     -22.686416376020   2.86e+00
+       2     -22.724534947965   2.13e+00
+       3     -22.740940817103   3.36e-01
+       4     -22.742791665576   1.33e-01
+       5     -22.743001049071   1.68e-02
+       6     -22.743020456150   1.26e-02
+       7     -22.743023215823   2.58e-03
+       8     -22.743022771287   1.25e-03
+       9     -22.743023134991   6.48e-04
+      10     -22.743023249970   4.32e-04
+      11     -22.743023311518   2.92e-04
+      12     -22.743023485350   2.44e-04
+      13     -22.743023588330   1.88e-04
+      14     -22.743023629136   1.40e-04
+      15     -22.743023612508   9.55e-05
+      16     -22.743023628858   7.29e-05
+      17     -22.743023622058   5.84e-05
+      18     -22.743023647316   5.44e-05
+      19     -22.743023650566   1.59e-05
+      20     -22.743023645286   1.32e-05
+      21     -22.743023643829   4.24e-06
+      22     -22.743023643728   1.92e-06
+      23     -22.743023643701   1.78e-06
+      24     -22.743023643716   1.64e-06
+      25     -22.743023643708   1.54e-06
+      26     -22.743023643657   1.51e-06
+      27     -22.743023643684   1.50e-06
+      28     -22.743023643706   1.48e-06
+      29     -22.743023643706   1.46e-06
+      30     -22.743023643704   1.46e-06
+      31     -22.743023643703   1.46e-06
+      32     -22.743023643702   1.46e-06
+      33     -22.743023643701   1.46e-06
+      34     -22.743023643700   1.46e-06
+      35     -22.743023643701   1.46e-06
+
+
+******** <class 'pyscf.pbc.df.rsdf_builder._RSNucBuilder'> ********
+mesh = [ 7  7 17] (833 PWs)
+ke_cutoff = 7.861870268864282
+omega = 0.3570007520646951
+exclude_d_aux = False
+exclude_dd_block = True
+j2c_eig_always = False
+has_long_range = True
+nelec by numeric integration = 15.999999999999542
+nelec with nlc grids = 15.999999999999542
+
+WARN: Function deprecated. Call pbc.df.rsdf_builder.estimate_ke_cutoff_for_omega instead.
+
+Create RSH-DF object <pyscf.pbc.df.aft.AFTDF object at 0x155442d13570> for omega=0.3
+
+2. Gradient of the final density by pair of orbitals (72 k-points, 52 orbitals each)
+   all pairs, as PySCF counts them with smearing     1.46e-06
+   both occupied                                     1.24e-07
+   one occupied, one empty                           5.52e-08
+   both empty                                        1.45e-06
+   occupied: occupation above 1e-06
+
+3. Orbitals, by their share of the squared gradient
+   orbital    mean energy      share   longest coefficients
+        51 472222222222222075237196890112.000000      0.090               1.48e+05
+        49 41666666666666673359254716416.000000      0.090               7.72e+04
+        46       3.458399      0.089               7.09e+04
+        50 472222222222222075237196890112.000000      0.089               1.18e+05
+        40       2.612692      0.070               8.21e+04
+        43       2.835869      0.066               8.12e+04
+        37       2.369103      0.063               3.74e+04
+        41       2.662897      0.052               5.24e+04
+        47       3.610442      0.044               4.07e+04
+        35       2.258550      0.044               3.09e+04
+        44       3.028689      0.040               4.13e+05
+        33       2.126427      0.038               4.17e+04
+   share: of the squared gradient, every element counted for both its orbitals
+   longest coefficients: largest sum of |coefficient|^2 over the k-points
+   smallest eigenvalue of the overlap matrix 1.0e-08
+
+4. Hermiticity and round-off
+   core Hamiltonian         largest |M - M^H| element   3.40e-11
+   Coulomb, exchange, xc    largest |M - M^H| element   2.44e-12
+   gradient with the Hermitian part of the Fock matrix       8.27e-07
+   gradient after diagonalizing the Fock matrix once more    4.41e-05

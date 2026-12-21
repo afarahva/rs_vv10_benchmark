@@ -1,0 +1,15 @@
+graphite, wB97X-V with the VV10 term from the split (b = 6.00, C = 0.0100)
+reference: derivative of c^2 included, cutoff 40 bohr, E = -22.7408050108 Ha, pair energy -0.045829525015 Ha,
+   c^2 = 18.112 bohr^2, 100 cycles, VV10 121.8 s per call, SCF 23987 s, converged False
+
+Difference from the reference (Ha; energy per atom; density in electrons per cell)
+mode        cutoff cycles     c^2     energy       pair   occupied      empty        gap    density VV10 (s)
+derivative      14   100!  18.112    7.8e-07    8.1e-07    1.2e-06    7.4e-06          -    1.1e-05     11.1
+derivative      20   100!  18.112    8.3e-08    8.5e-08    1.3e-07    7.6e-07          -    1.1e-06     23.3
+frozen          14   100!  18.113    7.9e-07    3.6e-07    1.9e-05    8.9e-05          -    2.0e-04     11.1
+plain           14   100!     nan    3.9e-04    3.9e-04    4.4e-04    1.1e-03          -    3.5e-03     11.1
+every SCF starts from PySCF's default initial guess; cycles: ! not converged
+occupied, empty: largest change of an orbital energy; 14 orbitals per k-point
+
+wrote data/scf/graphite_s0.01_c100_scf.npz
+wrote data/scf/graphite_s0.01_c100_scf_density.npz

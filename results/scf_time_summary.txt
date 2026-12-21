@@ -1,0 +1,26 @@
+Whole SCF calculations with the VV10 term from the split and from the plain real-space sum;
+times in seconds on 32 threads, density-fitting integrals not included
+
+system      xc       k-points  method cutoff cycles       SCF      VV10      rest VV10 %    E/atom  speedup
+diamond     B97M-V   4x4x4     split      40     14     109.0      79.3      29.7   72.8   0.0e+00         
+diamond     B97M-V   4x4x4     split      14     14      31.7       5.0      26.7   15.8   2.3e-07         
+diamond     B97M-V   4x4x4     plain     118     14    1272.7    1244.7      27.9   97.8   9.8e-07     40.1
+
+diamond     wB97X-V  4x4x4     split      14     15     393.8       5.4     388.5    1.4   2.4e-07         
+diamond     wB97X-V  4x4x4     plain     118     16    1783.8    1377.6     406.3   77.2   9.9e-07      4.5
+
+lithium     B97M-V   6x6x6     split      40      5      79.2      33.5      45.7   42.3   0.0e+00         
+lithium     B97M-V   6x6x6     split      14      5      50.1       2.1      48.0    4.1   5.5e-07         
+lithium     B97M-V   6x6x6     plain     124      5     651.3     605.0      46.4   92.9   9.8e-07     13.0
+
+lithium     wB97X-V  6x6x6     split      14      7    1514.2       2.8    1511.4    0.2   5.5e-07         
+lithium     wB97X-V  6x6x6     plain     124      7    2289.7     776.0    1513.7   33.9   9.8e-07      1.5
+
+water-2.91  wB97X-V  1x1x1     split      14     10     214.4      45.0     169.5   21.0   3.2e-12         
+water-2.91  wB97X-V  1x1x1     plain      14     10     176.2       8.2     168.0    4.6   4.2e-08      0.8
+
+cutoff: real-space cutoff in bohr; cycles: ! not converged
+VV10: all evaluations of the VV10 term in the SCF; rest: everything else
+E/atom: SCF energy minus the reference, in Ha per atom. The reference is the SCF with the
+   split at 40 bohr (for wB97X-V the one of scf_split.py)
+speedup: time of the SCF with the plain sum over the time with the split at 14 bohr

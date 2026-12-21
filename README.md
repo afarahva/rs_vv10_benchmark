@@ -13,7 +13,7 @@ where a cutoff of 14 bohr is enough.
        alt="Time of one VV10 evaluation against the error of the energy, for diamond">
 </p>
 
-*Diamond, 32 cores. Each point is one real-space cutoff of the sum.*
+*Diamond, 32 cores. The number at each point is the real-space cutoff of the sum in bohr.*
 
 Time of one VV10 evaluation at an accuracy of 10⁻⁶ Ha per atom, on 32 cores:
 

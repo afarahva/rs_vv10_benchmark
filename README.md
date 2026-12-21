@@ -5,7 +5,7 @@ in PySCF. The method is implemented in
 [pull request 3735](https://github.com/pyscf/pyscf/pull/3735).
 
 The VV10 kernel decays as R⁻⁶, so a normal lattice summation is extremely slow and needs a
-large cutoff of about 60 Å to microhartree errors. Range separation sums the R⁻⁶ tail in
+large cutoff of about 60 Å for microhartree errors. Range separation sums the R⁻⁶ tail in
 reciprocal space and the rest in real space, where a cutoff of 7.4 Å (14 bohr) is enough.
 
 <p align="center">

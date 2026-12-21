@@ -23,10 +23,10 @@ Time of one VV10 evaluation at an accuracy of 10⁻⁶ Ha per atom, on 32 cores:
 | Graphite | 110 s (56.6 Å) | 0.57 s (7.4 Å) | 193× |
 | Lithium | 88 s (65.6 Å) | 0.29 s (7.4 Å) | 305× |
 
-A whole SCF is 13 to 40 times faster with B97M-V, and 1.5 to 4.5 times faster with
-ωB97X-V, where exact exchange takes most of the time. SCF energies and orbital energies
-change by about 10⁻⁶ Ha. For an isolated molecule in a large box the lattice sum is
-already fast, and range separation does not help.
+Using B97M-V, an entire SCF run is 13 to 40 times faster with range-separated VV10 versus
+plain VV10. SCF energies and orbital energies agree to within 10⁻⁶ Ha. For an isolated
+molecule in a large box the lattice sum is already fast, and range separation does not
+help.
 
 ## Contents
 

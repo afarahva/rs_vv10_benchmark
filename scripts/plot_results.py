@@ -54,7 +54,7 @@ def main():
     axis.plot([], [], ' ', label=r'(Cutoff \AA)')
 
     axis.set_xlabel('Error of the VV10 energy (Ha/atom)')
-    axis.set_ylabel('Time of one evaluation (s)')
+    axis.set_ylabel('CPU time (s) of XC evaluation')
     axis.set_xlim(1e-8, 5e-3)
     axis.set_ylim(0.05, 3000.)
     axis.legend(loc='upper right')

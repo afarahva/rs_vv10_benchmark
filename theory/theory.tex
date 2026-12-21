@@ -1,0 +1,252 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.9in]{geometry}
+\usepackage{amsmath,bm}
+\usepackage{newtxtext,newtxmath}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage[colorlinks=true,linkcolor=black,urlcolor=blue]{hyperref}
+
+\newcommand{\br}{\mathbf{r}}
+\newcommand{\bL}{\mathbf{L}}
+\newcommand{\bG}{\mathbf{G}}
+\newcommand{\LR}{\mathrm{LR}}
+\newcommand{\Rc}{R_\mathrm{c}}
+
+\title{Range-separated VV10 for periodic systems}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+\vspace{-4em}
+
+\noindent
+This note describes how the VV10 nonlocal correlation energy and potential of a periodic
+system are evaluated with range separation. Atomic units are used throughout.
+
+\section{VV10 on a grid}
+
+The density is known on a uniform grid of the unit cell. Grid point $i$ sits at
+$\br_i$ and has the density $n_i$ and the squared density gradient
+$\gamma_i = |\nabla n|^2_i$. It holds the charge $q_i = n_i\,\Delta V$, where $\Delta V$
+is the volume per grid point.
+
+The notation follows three rules. A quantity with one index belongs to a grid point, a
+quantity with two indices to a pair of grid points, and a quantity without an index to
+the whole cell. The indices $i$ and $j$ run over the grid points of one cell, and $\bL$
+over the lattice vectors. $R$ is always a distance between two points.
+
+The VV10 energy per cell is~\cite{vv10}
+\begin{equation}
+E = \beta \sum_i q_i
+  + \frac{1}{2} \sum_{i} \sum_{j} \sum_{\bL} q_i \, q_j \, \Phi_{ij}(R_{ij\bL}) ,
+\qquad R_{ij\bL} = |\br_i - \br_j - \bL| ,
+\label{eq:energy}
+\end{equation}
+with the kernel
+\begin{equation}
+\Phi_{ij}(R) = -\frac{3}{2} \, \frac{1}{g_i(R) \, g_j(R) \, \bigl[ g_i(R) + g_j(R) \bigr]} ,
+\qquad g_i(R) = \omega_i R^2 + \kappa_i .
+\label{eq:kernel}
+\end{equation}
+The two local quantities are
+\begin{equation}
+\omega_i = \sqrt{C \, \frac{\gamma_i^2}{n_i^4} + \frac{4\pi}{3} \, n_i} ,
+\qquad
+\kappa_i = b \, \frac{3\pi}{2} \left( \frac{n_i}{9\pi} \right)^{1/6} ,
+\end{equation}
+and $\beta = \tfrac{1}{32} (3/b^2)^{3/4}$. The functional has two parameters, $b$ and $C$
+(in $\omega$B97X-V, $b = 6.0$ and $C = 0.01$).
+
+\section{Why the plain lattice sum is slow}
+
+At large distance the kernel becomes
+\begin{equation}
+\Phi_{ij}(R) \rightarrow -\frac{3}{2} \, \frac{p_{ij}}{R^6} ,
+\qquad
+p_{ij} = \frac{1}{\omega_i \, \omega_j \, (\omega_i + \omega_j)} .
+\label{eq:tail}
+\end{equation}
+If the sum in Eq.~\eqref{eq:energy} is cut off at a distance $\Rc$, the part that is
+left out is proportional to $\int_{\Rc}^\infty R^{-6} \, R^2 \, \mathrm{d}R \propto
+\Rc^{-3}$, while the number of pairs inside the cutoff grows as $\Rc^{3}$. Ten times more
+accuracy costs ten times more time. An accuracy of $10^{-6}$~Ha per atom needs a cutoff
+between 105 and 125~bohr.
+
+\section{Splitting the kernel}
+
+The kernel of Eq.~\eqref{eq:kernel} can be written, without approximation, as
+\begin{equation}
+\Phi_{ij}(R) = -\frac{3}{2} \,
+  \frac{p_{ij}}{(R^2 + a_i) \, (R^2 + a_j) \, (R^2 + a_{ij})} ,
+\qquad
+a_i = \frac{\kappa_i}{\omega_i} ,
+\quad
+a_{ij} = \frac{\kappa_i + \kappa_j}{\omega_i + \omega_j} .
+\label{eq:rewrite}
+\end{equation}
+It is the $R^{-6}$ tail of Eq.~\eqref{eq:tail}, damped at short distance by three
+lengths that differ from pair to pair. The long-range model replaces the three lengths
+by one length $c$ that is the same for all pairs,
+\begin{equation}
+\Phi^\LR_{ij}(R) = -\frac{3}{2} \, \frac{p_{ij}}{(R^2 + c^2)^3} .
+\label{eq:model}
+\end{equation}
+The model has the same tail as the kernel and stays finite at $R = 0$. The kernel is now
+split into two parts, $\Phi_{ij} = (\Phi_{ij} - \Phi^\LR_{ij}) + \Phi^\LR_{ij}$, and each
+part is summed where it is cheap:
+\begin{equation}
+E \approx \beta \sum_i q_i
+  + \underbrace{\frac{1}{2} \sum_{R_{ij\bL} < \Rc} q_i \, q_j
+      \bigl[ \Phi_{ij} - \Phi^\LR_{ij} \bigr]}_{\text{real space}}
+  + \underbrace{\frac{1}{2} \sum_{i} \sum_{j} \sum_{\bL} q_i \, q_j \, \Phi^\LR_{ij}}_{\text{reciprocal space}} .
+\label{eq:split}
+\end{equation}
+The only approximation is that the remainder $\Phi_{ij} - \Phi^\LR_{ij}$ is neglected
+beyond $\Rc$. The kernel itself is not changed. This is the difference from
+rVV10~\cite{rvv10}, which modifies the kernel so that it can be evaluated by Fourier
+transforms.
+
+\section{The long-range part in reciprocal space}
+
+Two facts make the last term of Eq.~\eqref{eq:split} cheap.
+
+First, the lattice sum of a function of the distance is a Fourier series over the
+reciprocal lattice vectors $\bG$,
+\begin{equation}
+\sum_{\bL} \frac{1}{\bigl( |\br - \bL|^2 + c^2 \bigr)^3}
+  = \frac{1}{\Omega} \sum_{\bG} \tilde{f}(G) \, e^{i \bG \cdot \br} ,
+\qquad
+\tilde{f}(G) = \frac{\pi^2}{4 c^3} \, (1 + c G) \, e^{-c G} ,
+\end{equation}
+where $\Omega$ is the volume of the cell. The transform $\tilde{f}$ decays exponentially,
+so the series converges on the grid of the density.
+
+Second, the prefactor $p_{ij}$ couples the two points, but an integral over a frequency
+$\xi$ separates them,
+\begin{equation}
+\frac{1}{\omega_i \, \omega_j \, (\omega_i + \omega_j)}
+  = \frac{2}{\pi} \int_0^\infty
+    \frac{\mathrm{d}\xi}{(\omega_i^2 + \xi^2) \, (\omega_j^2 + \xi^2)} .
+\end{equation}
+This is the same step that turns the interaction of two polarizable objects into the
+Casimir--Polder integral over imaginary frequency.
+
+Together they give the long-range energy, the last term of Eq.~\eqref{eq:split},
+\begin{equation}
+E^\LR = -\frac{3}{2\pi\Omega} \int_0^\infty \mathrm{d}\xi \,
+  \sum_{\bG} \tilde{f}(G) \, \bigl| \tilde{u}(\bG, \xi) \bigr|^2 ,
+\qquad
+\tilde{u}(\bG, \xi) = \sum_i \frac{q_i}{\omega_i^2 + \xi^2} \, e^{-i \bG \cdot \br_i} .
+\end{equation}
+For each frequency, $\tilde{u}$ is one fast Fourier transform of a function on the grid.
+The integral over $\xi$ is done by Gauss--Legendre quadrature with 64 points.
+
+\section{Choosing the length \texorpdfstring{$c$}{c}}
+
+Expanding Eqs.~\eqref{eq:rewrite} and~\eqref{eq:model} at large distance gives the
+remainder
+\begin{equation}
+\Phi_{ij} - \Phi^\LR_{ij}
+  = -\frac{3}{2} \, p_{ij} \, \frac{3 c^2 - h_{ij}}{R^8} + O(R^{-10}) ,
+\qquad
+h_{ij} = a_i + a_j + a_{ij} .
+\end{equation}
+No single $c$ removes the $R^{-8}$ term for every pair. But at large distance every pair
+of the cell is at nearly the same distance from its images, so it is enough that the term
+vanishes when summed over the pairs. This fixes
+\begin{equation}
+c^2 = \frac{N}{3 D} ,
+\qquad
+D = \sum_{i} \sum_{j} q_i \, q_j \, p_{ij} ,
+\quad
+N = \sum_{i} \sum_{j} q_i \, q_j \, p_{ij} \, h_{ij} .
+\label{eq:c2}
+\end{equation}
+The length $c$ is a parameter of the method, like the splitting parameter of an Ewald
+sum, and not of the functional. It is computed from the density in every evaluation,
+because no fixed value suits all systems: $c$ is 3.4~bohr for a water dimer, 4.1~bohr
+for diamond and 6.3~bohr for lithium.
+
+The choice of $c$ decides how fast the error falls with the cutoff:
+
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+Method & Neglected beyond $\Rc$ & Error of the energy \\
+\midrule
+Plain lattice sum & $R^{-6}$ & $\Rc^{-3}$ \\
+Split, fixed $c$ & $R^{-8}$ & $\Rc^{-5}$ \\
+Split, $c$ from Eq.~\eqref{eq:c2} & $R^{-10}$ & $\Rc^{-7}$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent
+With $c$ from Eq.~\eqref{eq:c2}, a cutoff of 14~bohr (7.4~\AA) gives $10^{-6}$~Ha per
+atom.
+
+\section{The potential}
+
+The Kohn--Sham potential needs the derivatives of the energy with respect to the density
+and to $\gamma$ at every grid point. The energy depends on them through $q_k$,
+$\omega_k$ and $\kappa_k$, exactly as in a molecule, and in addition through $c$:
+\begin{align}
+\frac{\partial E}{\partial n_k} &= \beta - \frac{3}{2} F_k
+  + \frac{3}{2} \, n_k \left( U_k \, \frac{\partial \kappa_k}{\partial n_k}
+  + W_k \, \frac{\partial \omega_k}{\partial n_k} \right)
+  + \frac{\partial E}{\partial c^2} \, \frac{\partial c^2}{\partial n_k} , \\
+\frac{\partial E}{\partial \gamma_k} &=
+  \frac{3}{2} \, n_k \, W_k \, \frac{\partial \omega_k}{\partial \gamma_k}
+  + \frac{\partial E}{\partial c^2} \, \frac{\partial c^2}{\partial \gamma_k} .
+\end{align}
+The derivatives are taken per unit volume. $F_k$, $U_k$ and $W_k$ are sums over the
+partners of point $k$,
+\begin{equation}
+F_k = \sum_{j, \bL} \frac{q_j}{g_k \, g_j \, g_{kj}} ,
+\qquad
+U_k = \sum_{j, \bL} \frac{q_j}{g_k \, g_j \, g_{kj}}
+      \left( \frac{1}{g_k} + \frac{1}{g_{kj}} \right) ,
+\qquad
+W_k = \sum_{j, \bL} \frac{q_j \, R^2}{g_k \, g_j \, g_{kj}}
+      \left( \frac{1}{g_k} + \frac{1}{g_{kj}} \right) ,
+\end{equation}
+with $g_{kj} = g_k + g_j$. They are split like the energy. The remainder is summed in
+real space up to $\Rc$, and the model is added from reciprocal space. The model does not
+contain $\kappa$, so $U_k$ has a real-space part only.
+
+The last term of each derivative is there because $c$ depends on the density. Beyond the
+cutoff the model stands in for the kernel, and the model depends on $c$:
+\begin{equation}
+\frac{\partial E}{\partial c^2}
+  = \frac{9}{4} \sum_{R_{ij\bL} \ge \Rc} \frac{q_i \, q_j \, p_{ij}}{(R_{ij\bL}^2 + c^2)^4} .
+\end{equation}
+This sum is obtained as the sum over all pairs, from reciprocal space, minus the sum
+inside the cutoff. The derivatives of $c^2$ follow from Eq.~\eqref{eq:c2} and need only
+sums over the pairs of one cell.
+
+Without this term the potential is not the derivative of the energy. Its error then falls
+only as $\Rc^{-5}$, and at a cutoff of 14~bohr the orbital energies are 15 to 150 times
+less accurate.
+
+\section{One evaluation, step by step}
+
+\begin{enumerate}[itemsep=1pt, topsep=4pt]
+\item Compute $\omega_i$ and $\kappa_i$ at every grid point.
+\item Compute $c^2$ and its derivatives from sums over the pairs of one cell.
+\item Sum the remainder over the pairs closer than $\Rc$, in real space. This is the
+  expensive step. Its cost is proportional to the number of grid points times the number
+  of points inside the cutoff sphere.
+\item Sum the model over the whole lattice, with three fast Fourier transforms for each
+  of the 64 frequencies.
+\item Add the two parts to get the energy and the potential.
+\end{enumerate}
+
+\begin{thebibliography}{9}
+\bibitem{vv10} O.~A. Vydrov and T. Van Voorhis, J. Chem. Phys. \textbf{133}, 244103 (2010).
+\bibitem{rvv10} R. Sabatini, T. Gorni, and S. de Gironcoli, Phys. Rev. B \textbf{87},
+  041108(R) (2013).
+\end{thebibliography}
+
+\end{document}

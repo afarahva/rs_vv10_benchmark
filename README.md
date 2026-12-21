@@ -1,12 +1,12 @@
 # rs_vv10_benchmark
 
-Benchmark of range-separated VV10 for periodic systems against the plain lattice sum.
-The method is implemented in PySCF in
+This repo contains benchmark data for range-separated summation VV10 for periodic systems
+in PySCF. The method is implemented in
 [pull request 3735](https://github.com/pyscf/pyscf/pull/3735).
 
-The VV10 kernel decays as R⁻⁶, so a lattice sum needs a cutoff of about 60 Å.
-Range separation sums the R⁻⁶ tail in reciprocal space and the rest in real space,
-where a cutoff of 7.4 Å (14 bohr) is enough.
+The VV10 kernel decays as R⁻⁶, so a normal lattice summation is extremely slow and needs a
+large cutoff of about 60 Å to microhartree errors. Range separation sums the R⁻⁶ tail in
+reciprocal space and the rest in real space, where a cutoff of 7.4 Å (14 bohr) is enough.
 
 <p align="center">
   <img src="figures/time_vs_error.png" width="440"
@@ -33,6 +33,7 @@ already fast, and range separation does not help.
 - `scripts/`: the benchmark programs. `run_benchmark.sh` lists every run.
 - `results/`: their output. Start with the `*_summary.txt` files.
 - `data/`: the numbers behind the summaries and the figure.
+- `theory/theory.pdf`: the math behind the method.
 
 ## Quick start
 

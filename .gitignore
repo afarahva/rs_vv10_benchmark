@@ -5,6 +5,11 @@ __pycache__/
 # logs of the runs
 logs/
 
+# LaTeX by-products
+theory/*.aux
+theory/*.log
+theory/*.out
+
 # large intermediate files, written again by the scripts:
 # densities with orbital densities, potentials on the grid, SCF densities
 data/pbe/

@@ -43,14 +43,16 @@ def main():
     axis.loglog(errors[~is_split], times[~is_split], 'o-', label='Lattice sum')
     axis.loglog(errors[is_split], times[is_split], 's-', label='Range-separated')
 
-    # The cutoff next to the two points of about the same accuracy
+    # The real-space cutoff next to the two points of about the same accuracy
     split_index = np.nonzero(is_split & (cutoffs == 14.))[0][0]
     plain_candidates = np.nonzero(~is_split & (errors <= 1.1e-6))[0]
     plain_index = plain_candidates[np.argmin(times[plain_candidates])]
-    axis.annotate('%.0f bohr' % cutoffs[plain_index], (errors[plain_index], times[plain_index]),
+    axis.annotate('cutoff %.0f bohr' % cutoffs[plain_index],
+                  (errors[plain_index], times[plain_index]),
                   textcoords='offset points', xytext=(6, 2), ha='left')
-    axis.annotate('%.0f bohr' % cutoffs[split_index], (errors[split_index], times[split_index]),
-                  textcoords='offset points', xytext=(0, 6), ha='center')
+    axis.annotate('cutoff %.0f bohr' % cutoffs[split_index],
+                  (errors[split_index], times[split_index]),
+                  textcoords='offset points', xytext=(2, 6), ha='left')
 
     axis.set_xlabel('Error of the VV10 energy (Ha/atom)')
     axis.set_ylabel('Time of one evaluation (s)')

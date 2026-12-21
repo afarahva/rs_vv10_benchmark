@@ -4,24 +4,24 @@ Benchmark of range-separated VV10 for periodic systems against the plain lattice
 The method is implemented in PySCF in
 [pull request 3735](https://github.com/pyscf/pyscf/pull/3735).
 
-The VV10 kernel decays as R⁻⁶, so a lattice sum needs a cutoff of more than 100 bohr.
+The VV10 kernel decays as R⁻⁶, so a lattice sum needs a cutoff of about 60 Å.
 Range separation sums the R⁻⁶ tail in reciprocal space and the rest in real space,
-where a cutoff of 14 bohr is enough.
+where a cutoff of 7.4 Å (14 bohr) is enough.
 
 <p align="center">
   <img src="figures/time_vs_error.png" width="440"
        alt="Time of one VV10 evaluation against the error of the energy, for diamond">
 </p>
 
-*Diamond, 32 cores. The number at each point is the real-space cutoff of the sum in bohr.*
+*Diamond, 32 cores. The numbers in parentheses are the real-space cutoffs in Å.*
 
 Time of one VV10 evaluation at an accuracy of 10⁻⁶ Ha per atom, on 32 cores:
 
 | System | Lattice sum | Range-separated | Speedup |
 |---|---|---|---|
-| Diamond | 83 s (118 bohr) | 0.31 s (14 bohr) | 268× |
-| Graphite | 110 s (107 bohr) | 0.57 s (14 bohr) | 193× |
-| Lithium | 88 s (124 bohr) | 0.29 s (14 bohr) | 305× |
+| Diamond | 83 s (62.4 Å) | 0.31 s (7.4 Å) | 268× |
+| Graphite | 110 s (56.6 Å) | 0.57 s (7.4 Å) | 193× |
+| Lithium | 88 s (65.6 Å) | 0.29 s (7.4 Å) | 305× |
 
 A whole SCF is 13 to 40 times faster with B97M-V, and 1.5 to 4.5 times faster with
 ωB97X-V, where exact exchange takes most of the time. SCF energies and orbital energies

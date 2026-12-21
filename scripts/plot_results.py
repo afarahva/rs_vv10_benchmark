@@ -19,6 +19,8 @@ import numpy as np  # noqa: E402
 
 plt.style.use(['berkelplot.berkelplot', 'berkelplot.onecolumn', 'berkelplot.times'])
 
+BOHR_IN_ANGSTROM = 0.529177210903
+
 
 def main():
     parser = OptionParser(usage=__doc__)
@@ -43,16 +45,17 @@ def main():
     axis.loglog(errors[~is_split], times[~is_split], 'o-', label='Lattice sum')
     axis.loglog(errors[is_split], times[is_split], 's-', label='Range-separated')
 
-    # Every point carries its own real-space cutoff
+    # Every point carries its own real-space cutoff, in angstrom. The legend says what
+    # the numbers in parentheses are, in a row without a line of its own.
     for index in range(len(cutoffs)):
-        axis.annotate('%.0f' % cutoffs[index], (errors[index], times[index]),
+        axis.annotate('(%.1f)' % (cutoffs[index] * BOHR_IN_ANGSTROM),
+                      (errors[index], times[index]),
                       textcoords='offset points', xytext=(4, 3), ha='left')
-    axis.text(0.04, 0.44, 'Numbers: real-space\ncutoff (bohr)', transform=axis.transAxes,
-              va='bottom')
+    axis.plot([], [], ' ', label=r'(Cutoff \AA)')
 
     axis.set_xlabel('Error of the VV10 energy (Ha/atom)')
     axis.set_ylabel('Time of one evaluation (s)')
-    axis.set_xlim(1e-8, 2e-3)
+    axis.set_xlim(1e-8, 5e-3)
     axis.set_ylim(0.05, 3000.)
     axis.legend(loc='upper right')
 

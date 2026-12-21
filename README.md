@@ -7,7 +7,7 @@ is described in [theory.pdf](theory/theory.pdf).
 
 The VV10 kernel decays as R⁻⁶, so a normal lattice summation is extremely slow and needs a
 large cutoff of about 60 Å for microhartree errors. Range separation sums the R⁻⁶ tail in
-reciprocal space and the rest in real space, where a cutoff of 7.4 Å (14 bohr) is enough.
+reciprocal space and the rest in real space.
 
 <p align="center">
   <img src="figures/time_vs_error.png" width="440"
@@ -25,9 +25,7 @@ Time of one VV10 evaluation at an accuracy of 10⁻⁶ Ha per atom, on 32 cores:
 | Lithium | 88 s (65.6 Å) | 0.29 s (7.4 Å) | 305× |
 
 Using B97M-V, an entire SCF run is 13 to 40 times faster with range-separated VV10 versus
-plain VV10. SCF energies and orbital energies agree to within 10⁻⁶ Ha. For an isolated
-molecule in a large box the lattice sum is already fast, and range separation does not
-help.
+plain VV10. SCF energies and orbital energies agree to within 10⁻⁶ Ha. 
 
 ## Contents
 

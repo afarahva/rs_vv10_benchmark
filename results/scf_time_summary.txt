@@ -9,6 +9,13 @@ diamond     B97M-V   4x4x4     plain     118     14    1272.7    1244.7      27.
 diamond     wB97X-V  4x4x4     split      14     15     393.8       5.4     388.5    1.4   2.4e-07         
 diamond     wB97X-V  4x4x4     plain     118     16    1783.8    1377.6     406.3   77.2   9.9e-07      4.5
 
+graphite    B97M-V   6x6x2     split      40     12     254.7     135.2     119.5   53.1   0.0e+00         
+graphite    B97M-V   6x6x2     split      14     12     120.9       8.2     112.7    6.8   7.8e-07         
+graphite    B97M-V   6x6x2     plain     107     12    1686.4    1575.1     111.3   93.4   1.0e-06     14.0
+
+graphite    wB97X-V  6x6x2     split      14     35    4297.5      22.4    4275.1    0.5   7.8e-07         
+graphite    wB97X-V  6x6x2     plain     107     35    8589.1    4293.1    4296.1   50.0   1.0e-06      2.0
+
 lithium     B97M-V   6x6x6     split      40      5      79.2      33.5      45.7   42.3   0.0e+00         
 lithium     B97M-V   6x6x6     split      14      5      50.1       2.1      48.0    4.1   5.5e-07         
 lithium     B97M-V   6x6x6     plain     124      5     651.3     605.0      46.4   92.9   9.8e-07     13.0

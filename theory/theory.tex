@@ -3,9 +3,11 @@
 \usepackage{amsmath,bm}
 \usepackage{newtxtext,newtxmath}
 \usepackage{booktabs}
-\usepackage{enumitem}
+\usepackage{algorithm}
+\usepackage[noend]{algpseudocode}
 \usepackage{microtype}
-\usepackage[colorlinks=true,linkcolor=black,urlcolor=blue]{hyperref}
+\usepackage[skip=4pt]{parskip}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue]{hyperref}
 
 \newcommand{\br}{\mathbf{r}}
 \newcommand{\bL}{\mathbf{L}}
@@ -14,54 +16,52 @@
 \newcommand{\Rc}{R_\mathrm{c}}
 
 \title{Range-separated VV10 for periodic systems}
-\author{}
+\author{Ardavan Farahvash}
 \date{}
 
 \begin{document}
 \maketitle
-\vspace{-4em}
 
-\noindent
-This note describes how the VV10 nonlocal correlation energy and potential of a periodic
-system are evaluated with range separation. Atomic units are used throughout.
+This note describes in greater detail the theory behind range-separated VV10 evaluation for periodic systems. 
 
-\section{VV10 on a grid}
+I begin by formulating the VV10 nonlocal correlation energy and potential inside a
+periodic lattice and then describe how to evaluate that energy/potential using range separation. 
 
-The density is known on a uniform grid of the unit cell. Grid point $i$ sits at
-$\br_i$ and has the density $n_i$ and the squared density gradient
-$\gamma_i = |\nabla n|^2_i$. It holds the charge $q_i = n_i\,\Delta V$, where $\Delta V$
-is the volume per grid point.
+Atomic units are used throughout. 
 
-The notation follows three rules. A quantity with one index belongs to a grid point, a
-quantity with two indices to a pair of grid points, and a quantity without an index to
+The notation herein obeys the following three rules. 
+A quantity with one index belongs to a grid point, a quantity with two indices to a pair of grid points, and a quantity without an index to
 the whole cell. The indices $i$ and $j$ run over the grid points of one cell, and $\bL$
 over the lattice vectors. $R$ is always a distance between two points.
 
-The VV10 energy per cell is~\cite{vv10}
+\section{VV10 on a grid}
+
+The VV10 energy per cell is~\cite{vv10},
 \begin{equation}
 E = \beta \sum_i q_i
   + \frac{1}{2} \sum_{i} \sum_{j} \sum_{\bL} q_i \, q_j \, \Phi_{ij}(R_{ij\bL}) ,
 \qquad R_{ij\bL} = |\br_i - \br_j - \bL| ,
 \label{eq:energy}
 \end{equation}
-with the kernel
+with the VV10 two-point kernel $\Phi$ given by,
 \begin{equation}
 \Phi_{ij}(R) = -\frac{3}{2} \, \frac{1}{g_i(R) \, g_j(R) \, \bigl[ g_i(R) + g_j(R) \bigr]} ,
 \qquad g_i(R) = \omega_i R^2 + \kappa_i .
 \label{eq:kernel}
 \end{equation}
-The two local quantities are
+Here $i$ and $j$ are indices of grid points inside the unit cell, located at $\br_i$ and $\br_j$, and $q_i = n_i\,\Delta V$ is the charge held by a particular grid point with volume $\Delta V$. The kernel itself depends on two density-derived parameters, 
 \begin{equation}
 \omega_i = \sqrt{C \, \frac{\gamma_i^2}{n_i^4} + \frac{4\pi}{3} \, n_i} ,
-\qquad
+\end{equation}
+corresponding to a plasmon-pole local excitation frequency at grid point $i$, where $n_i$ is the local density and $\gamma_i = |\nabla n|^2_i$ the squared density gradient, and
+\begin{equation}
 \kappa_i = b \, \frac{3\pi}{2} \left( \frac{n_i}{9\pi} \right)^{1/6} ,
 \end{equation}
-and $\beta = \tfrac{1}{32} (3/b^2)^{3/4}$. The functional has two parameters, $b$ and $C$
-(in $\omega$B97X-V, $b = 6.0$ and $C = 0.01$).
+which sets the short-range damping of the kernel. Both of these local parameters depend on the parameters $b$ and $C$, which are set by the particular functional (e.g. in $\omega$B97X-V, $b = 6.0$ and $C = 0.01$). Finally, $\beta = \tfrac{1}{32} (3/b^2)^{3/4}$ is chosen to make the nonlocal energy exactly zero for a uniform electron gas. 
 
 \section{Why the plain lattice sum is slow}
 
-At large distance the kernel becomes
+At large distance the kernel takes the form,
 \begin{equation}
 \Phi_{ij}(R) \rightarrow -\frac{3}{2} \, \frac{p_{ij}}{R^6} ,
 \qquad
@@ -70,25 +70,26 @@ p_{ij} = \frac{1}{\omega_i \, \omega_j \, (\omega_i + \omega_j)} .
 \end{equation}
 If the sum in Eq.~\eqref{eq:energy} is cut off at a distance $\Rc$, the part that is
 left out is proportional to $\int_{\Rc}^\infty R^{-6} \, R^2 \, \mathrm{d}R \propto
-\Rc^{-3}$, while the number of pairs inside the cutoff grows as $\Rc^{3}$. Ten times more
-accuracy costs ten times more time. An accuracy of $10^{-6}$~Ha per atom needs a cutoff
-between 105 and 125~bohr.
+\Rc^{-3}$, while the number of pairs inside the cutoff grows as $\Rc^{3}$. Thus, achieving ten times more
+accuracy costs roughly ten times more time. Benchmarking tests showed that an accuracy of
+$10^{-6}$~Ha per atom requires a cutoff between 57 and 66~\AA\ (107 to 124~bohr) in diamond,
+graphite and lithium.
 
 \section{Splitting the kernel}
 
-The kernel of Eq.~\eqref{eq:kernel} can be written, without approximation, as
+The kernel of Eq.~\eqref{eq:kernel} can be rewritten as,
 \begin{equation}
 \Phi_{ij}(R) = -\frac{3}{2} \,
   \frac{p_{ij}}{(R^2 + a_i) \, (R^2 + a_j) \, (R^2 + a_{ij})} ,
 \qquad
 a_i = \frac{\kappa_i}{\omega_i} ,
 \quad
-a_{ij} = \frac{\kappa_i + \kappa_j}{\omega_i + \omega_j} .
+a_{ij} = \frac{\kappa_i + \kappa_j}{\omega_i + \omega_j} ,
 \label{eq:rewrite}
 \end{equation}
-It is the $R^{-6}$ tail of Eq.~\eqref{eq:tail}, damped at short distance by three
-lengths that differ from pair to pair. The long-range model replaces the three lengths
-by one length $c$ that is the same for all pairs,
+which explicitly exposes the $R^{-6}$ tail of Eq.~\eqref{eq:tail}, damped at short distance by three
+squared lengths, $a_i$, $a_j$ and $a_{ij}$, that differ from pair to pair. The long-range model replaces
+the three by one, $c^2$, that is the same for all pairs,
 \begin{equation}
 \Phi^\LR_{ij}(R) = -\frac{3}{2} \, \frac{p_{ij}}{(R^2 + c^2)^3} .
 \label{eq:model}
@@ -105,14 +106,12 @@ E \approx \beta \sum_i q_i
 \end{equation}
 The only approximation is that the remainder $\Phi_{ij} - \Phi^\LR_{ij}$ is neglected
 beyond $\Rc$. The kernel itself is not changed. This is the difference from
-rVV10~\cite{rvv10}, which modifies the kernel so that it can be evaluated by Fourier
+rVV10~\cite{rvv10}, which modifies the kernel so that it can be evaluated efficiently by Fourier
 transforms.
 
 \section{The long-range part in reciprocal space}
 
-Two facts make the last term of Eq.~\eqref{eq:split} cheap.
-
-First, the lattice sum of a function of the distance is a Fourier series over the
+The lattice sum of a function of the distance is equivalent to a Fourier series over the
 reciprocal lattice vectors $\bG$,
 \begin{equation}
 \sum_{\bL} \frac{1}{\bigl( |\br - \bL|^2 + c^2 \bigr)^3}
@@ -123,8 +122,9 @@ reciprocal lattice vectors $\bG$,
 where $\Omega$ is the volume of the cell. The transform $\tilde{f}$ decays exponentially,
 so the series converges on the grid of the density.
 
-Second, the prefactor $p_{ij}$ couples the two points, but an integral over a frequency
-$\xi$ separates them,
+The prefactor $p_{ij}$ couples the two points, which by itself would rule out Fourier
+transforms. What makes evaluating $\Phi^\LR$ in reciprocal space cheap is that an integral
+over a frequency $\xi$ separates them,
 \begin{equation}
 \frac{1}{\omega_i \, \omega_j \, (\omega_i + \omega_j)}
   = \frac{2}{\pi} \int_0^\infty
@@ -133,17 +133,22 @@ $\xi$ separates them,
 This is the same step that turns the interaction of two polarizable objects into the
 Casimir--Polder integral over imaginary frequency.
 
-Together they give the long-range energy, the last term of Eq.~\eqref{eq:split},
+Using this property, the long-range energy, the last term of Eq.~\eqref{eq:split},
+can be expressed in the form,
 \begin{equation}
 E^\LR = -\frac{3}{2\pi\Omega} \int_0^\infty \mathrm{d}\xi \,
   \sum_{\bG} \tilde{f}(G) \, \bigl| \tilde{u}(\bG, \xi) \bigr|^2 ,
 \qquad
 \tilde{u}(\bG, \xi) = \sum_i \frac{q_i}{\omega_i^2 + \xi^2} \, e^{-i \bG \cdot \br_i} .
 \end{equation}
-For each frequency, $\tilde{u}$ is one fast Fourier transform of a function on the grid.
+For each frequency, $\tilde{u}$ is just one fast Fourier transform of a function on the grid.
 The integral over $\xi$ is done by Gauss--Legendre quadrature with 64 points.
 
 \section{Choosing the length \texorpdfstring{$c$}{c}}
+
+The length $c$ is akin to the splitting parameter of an Ewald sum.
+Here, however, we compute an optimal $c$ from the density of each system,
+because we observed that no fixed value suits all systems.
 
 Expanding Eqs.~\eqref{eq:rewrite} and~\eqref{eq:model} at large distance gives the
 remainder
@@ -153,9 +158,7 @@ remainder
 \qquad
 h_{ij} = a_i + a_j + a_{ij} .
 \end{equation}
-No single $c$ removes the $R^{-8}$ term for every pair. But at large distance every pair
-of the cell is at nearly the same distance from its images, so it is enough that the term
-vanishes when summed over the pairs. This fixes
+No single $c$ can cancel $h_{ij}$ and remove the $R^{-8}$ term for every pair. However, we can select the value of $c^2$ for which the term cancels when summed over all pairs,
 \begin{equation}
 c^2 = \frac{N}{3 D} ,
 \qquad
@@ -164,30 +167,43 @@ D = \sum_{i} \sum_{j} q_i \, q_j \, p_{ij} ,
 N = \sum_{i} \sum_{j} q_i \, q_j \, p_{ij} \, h_{ij} .
 \label{eq:c2}
 \end{equation}
-The length $c$ is a parameter of the method, like the splitting parameter of an Ewald
-sum, and not of the functional. It is computed from the density in every evaluation,
-because no fixed value suits all systems: $c$ is 3.4~bohr for a water dimer, 4.1~bohr
-for diamond and 6.3~bohr for lithium.
+With this choice $3c^2$ is the average of $h_{ij}$ over all pairs of the cell, each weighted by the strength of its attraction, $q_i\,q_j\,p_{ij}$.
 
-The choice of $c$ decides how fast the error falls with the cutoff:
+The central assumption in this formula for $c$ is that the material looks the same on length scales beyond the
+cutoff. The $R^{-8}$ term cancels when the pairs beyond the cutoff are a fair sample of all pairs. 
+This is the case for a bulk crystal or a liquid, which are uniform on the scale of the cutoff. 
+The range-separated summation becomes less accurate for a cell with distinct regions larger than the cutoff, 
+where the $R^{-8}$ term is reduced but not removed.
 
-\begin{center}
-\begin{tabular}{lll}
+Table~\ref{tab:cutoff} summarizes how the error falls with the cutoff for this
+density-derived $c$, compared with a fixed $c$ and with the plain lattice sum. 
+
+\begin{table}[ht]
+\centering
+\caption{How fast the error of the VV10 energy falls with the real-space cutoff $\Rc$,
+and the cutoff needed for an error of $10^{-6}$~Ha per atom in diamond, graphite and
+lithium. The fixed $c$ is the single value that suits the three solids best
+($c^2 = 30$~bohr$^2$).}
+\label{tab:cutoff}
+\vspace{0.5em}
+\begin{tabular}{llll}
 \toprule
-Method & Neglected beyond $\Rc$ & Error of the energy \\
+Method & Largest term neglected & Error falls as & Cutoff needed \\
 \midrule
-Plain lattice sum & $R^{-6}$ & $\Rc^{-3}$ \\
-Split, fixed $c$ & $R^{-8}$ & $\Rc^{-5}$ \\
-Split, $c$ from Eq.~\eqref{eq:c2} & $R^{-10}$ & $\Rc^{-7}$ \\
+Plain lattice sum & $R^{-6}$ & $\Rc^{-3}$ & 107--124~bohr \\
+Range-separated, fixed $c$ & $R^{-8}$ & $\Rc^{-5}$ & 33~bohr \\
+Range-separated, $c$ from Eq.~\eqref{eq:c2} & $R^{-10}$ & $\Rc^{-7}$ & 14~bohr \\
 \bottomrule
 \end{tabular}
-\end{center}
+\end{table}
 
-\noindent
-With $c$ from Eq.~\eqref{eq:c2}, a cutoff of 14~bohr (7.4~\AA) gives $10^{-6}$~Ha per
-atom.
+The implementation in PySCF uses $\Rc = 14$~bohr (7.4~\AA).
 
 \section{The potential}
+
+Many methods downstream from DFT (e.g. TDDFT) make use of orbital energies and coefficients,
+and for this reason we ensure not just that the total energy is accurate, but that the Kohn--Sham
+potential with range-separated evaluation remains accurate as well.
 
 The Kohn--Sham potential needs the derivatives of the energy with respect to the density
 and to $\gamma$ at every grid point. The energy depends on them through $q_k$,
@@ -196,10 +212,12 @@ $\omega_k$ and $\kappa_k$, exactly as in a molecule, and in addition through $c$
 \frac{\partial E}{\partial n_k} &= \beta - \frac{3}{2} F_k
   + \frac{3}{2} \, n_k \left( U_k \, \frac{\partial \kappa_k}{\partial n_k}
   + W_k \, \frac{\partial \omega_k}{\partial n_k} \right)
-  + \frac{\partial E}{\partial c^2} \, \frac{\partial c^2}{\partial n_k} , \\
+  + \frac{\partial E}{\partial c^2} \, \frac{\partial c^2}{\partial n_k} ,
+\label{eq:vrho} \\
 \frac{\partial E}{\partial \gamma_k} &=
   \frac{3}{2} \, n_k \, W_k \, \frac{\partial \omega_k}{\partial \gamma_k}
   + \frac{\partial E}{\partial c^2} \, \frac{\partial c^2}{\partial \gamma_k} .
+\label{eq:vgamma}
 \end{align}
 The derivatives are taken per unit volume. $F_k$, $U_k$ and $W_k$ are sums over the
 partners of point $k$,
@@ -221,6 +239,7 @@ cutoff the model stands in for the kernel, and the model depends on $c$:
 \begin{equation}
 \frac{\partial E}{\partial c^2}
   = \frac{9}{4} \sum_{R_{ij\bL} \ge \Rc} \frac{q_i \, q_j \, p_{ij}}{(R_{ij\bL}^2 + c^2)^4} .
+\label{eq:dEdc2}
 \end{equation}
 This sum is obtained as the sum over all pairs, from reciprocal space, minus the sum
 inside the cutoff. The derivatives of $c^2$ follow from Eq.~\eqref{eq:c2} and need only
@@ -230,18 +249,34 @@ Without this term the potential is not the derivative of the energy. Its error t
 only as $\Rc^{-5}$, and at a cutoff of 14~bohr the orbital energies are 15 to 150 times
 less accurate.
 
-\section{One evaluation, step by step}
+\section{Pseudocode}
 
-\begin{enumerate}[itemsep=1pt, topsep=4pt]
-\item Compute $\omega_i$ and $\kappa_i$ at every grid point.
-\item Compute $c^2$ and its derivatives from sums over the pairs of one cell.
-\item Sum the remainder over the pairs closer than $\Rc$, in real space. This is the
-  expensive step. Its cost is proportional to the number of grid points times the number
-  of points inside the cutoff sphere.
-\item Sum the model over the whole lattice, with three fast Fourier transforms for each
-  of the 64 frequencies.
-\item Add the two parts to get the energy and the potential.
-\end{enumerate}
+Algorithm~\ref{alg:vv10} lists one evaluation of the energy and the potential.
+
+\begin{algorithm}[H]
+\caption{VV10 energy and potential with range separation}
+\label{alg:vv10}
+\begin{algorithmic}[1]
+\Require density $n_i$ and its squared gradient $\gamma_i$ on the grid
+\Ensure energy $E$ and potential
+\State compute $q_i$, $\omega_i$ and $\kappa_i$ at every grid point
+\State compute $c^2$ from all pairs of one cell \Comment{Eq.~\eqref{eq:c2}}
+\For{each pair of grid points, images included, closer than $\Rc$}
+  \Comment{real space}
+  \State add the kernel minus the model to $F_k$, $U_k$ and $W_k$
+\EndFor
+\For{each of the 64 frequencies} \Comment{reciprocal space}
+  \State add the model to $F_k$ and $W_k$, with three FFTs
+\EndFor
+\State $E \gets \beta \sum_k q_k - \frac{3}{4} \sum_k q_k \, F_k$
+\State potential from $F_k$, $U_k$, $W_k$ and $\partial E / \partial c^2$
+  \Comment{Eqs.~\eqref{eq:vrho}--\eqref{eq:dEdc2}}
+\end{algorithmic}
+\end{algorithm}
+
+The real-space loop is the expensive step. Its cost is proportional to the number of grid
+points times the number of points inside the cutoff sphere. The grid points are sorted
+into small blocks, so that a block out of range is skipped as a whole.
 
 \begin{thebibliography}{9}
 \bibitem{vv10} O.~A. Vydrov and T. Van Voorhis, J. Chem. Phys. \textbf{133}, 244103 (2010).
